@@ -4,6 +4,12 @@ Proof of concept for a maintenance application: the technician files an FMECA re
 
 **Status: proof of concept, in progress** (all data is fictitious).
 
+## Promo video
+
+[![Watch the promo video: a technician reports a leak in a refinery and the engineer reviews it](promo-thumbnail.jpg)](https://youtu.be/GdD-RhyBArg)
+
+*Click to watch on YouTube (53 seconds).* The refinery is an illustrative use case: the plant scenes are AI-generated, with application screens added. Sending photos to the engineer is planned, not yet available.
+
 ## Demo
 
 ![Animated demo: a technician reports a fault on the phone, then the engineer approves it on the PC](demo.gif)
