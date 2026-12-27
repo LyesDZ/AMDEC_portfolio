@@ -1,84 +1,82 @@
-# AMDEC Terrain — signaler une anomalie à bord, depuis son téléphone
+# AMDEC Terrain (FMECA Field) — report a fault on board, straight from your phone
 
-Preuve de concept d'une application de maintenance : le technicien saisit une fiche AMDEC sur le terrain, l'ingénieur la valide au bureau.
+Proof of concept for a maintenance application: the technician files an FMECA report on site, the engineer reviews and approves it at the office. (AMDEC is the French acronym for FMECA.)
 
-**Statut : PoC en cours de développement** (données entièrement fictives).
+**Status: proof of concept, in progress** (all data is fictitious).
 
-## Démonstration
+## Demo
 
-**[▶ Voir la vidéo (66 secondes, sans son)](AMDEC_Terrain_demo.mp4)**
+**[▶ Watch the video (66 seconds, no sound)](AMDEC_Terrain_demo.mp4)**
 
-Parcours enregistré en local avec des données fictives ; la connexion est simulée.
+Recorded locally with fictitious data and a simulated sign-in. The application's interface is currently in French; the video and screenshots show an English version.
 
-## Aperçu
+## Preview
 
-### Sur le téléphone du technicien
+### On the technician's phone
 
-| Équipement | Saisie ou dictée | Notation | Récapitulatif |
+| Equipment | Typing or dictation | Rating | Summary |
 |:---:|:---:|:---:|:---:|
-| <img src="captures/1-telephone-equipement.png" width="200" alt="Choix de l’équipement"> | <img src="captures/2-telephone-saisie.png" width="200" alt="Saisie du symptôme"> | <img src="captures/3-telephone-notation.png" width="200" alt="Notation de la sévérité"> | <img src="captures/4-telephone-recapitulatif.png" width="200" alt="Récapitulatif de la fiche"> |
+| <img src="captures/1-telephone-equipement.png" width="200" alt="Equipment selection"> | <img src="captures/2-telephone-saisie.png" width="200" alt="Entering the symptom"> | <img src="captures/3-telephone-notation.png" width="200" alt="Severity rating"> | <img src="captures/4-telephone-recapitulatif.png" width="200" alt="Report summary"> |
 
-### Sur le PC de l’ingénieur
+### On the engineer's PC
 
-![File de validation](captures/5-bureau-validation.png)
+![Review queue](captures/5-bureau-validation.png)
 
-![Registre AMDEC](captures/6-bureau-registre.png)
+![FMECA register](captures/6-bureau-registre.png)
 
-![Tableau de bord](captures/7-bureau-tableau-de-bord.png)
+![Dashboard](captures/7-bureau-tableau-de-bord.png)
 
-*Captures des écrans de l’application, avec des données de démonstration fictives.*
+*Application screens with fictitious demo data.*
 
+## The problem
 
-## Le problème
+Writing a fault report takes the technician time, details are often missed and wording varies from one person to another.
 
-Rédiger un rapport d'anomalie prend du temps au technicien, les oublis sont fréquents et le vocabulaire varie d'une personne à l'autre.
+## The solution
 
-## La réponse
+- Guided entry in a few screens, with large buttons usable with gloves.
+- Equipment picked from a tree of the ship (inspired by ISO 14224) instead of free text.
+- Voice dictation for descriptions.
+- Criticality computed as Severity × Occurrence × Detectability (RPN).
+- For the engineer: review queue, return of a report with a reason, register, CSV export and dashboard.
 
-- Saisie guidée en quelques écrans, avec de gros boutons utilisables avec des gants.
-- Équipement choisi dans une arborescence du navire (inspirée d'ISO 14224) au lieu d'un texte libre.
-- Dictée vocale pour les descriptions.
-- Criticité calculée à partir de Sévérité × Occurrence × Détectabilité.
-- Côté ingénieur : file de validation, renvoi d'une fiche avec motif, registre, export CSV et tableau de bord.
-
-## Parcours d'une fiche
+## Life of a report
 
 ```mermaid
 flowchart LR
-    T[Technicien<br/>application Android] -->|envoie la fiche| API[API FastAPI]
+    T[Technician<br/>Android app] -->|sends the report| API[FastAPI API]
     API --> DB[(PostgreSQL)]
-    API --> I[Ingénieur<br/>interface PC]
-    I -->|valide ou renvoie avec motif| API
+    API --> I[Engineer<br/>PC interface]
+    I -->|approves or returns with a reason| API
 ```
 
-## Choix techniques
+## Technical choices
 
-| Besoin | Choix |
+| Need | Choice |
 |---|---|
-| Application mobile | HTML / JavaScript emballé avec Capacitor (APK Android) |
+| Mobile app | HTML / JavaScript packaged with Capacitor (Android APK) |
 | API | Python, FastAPI |
-| Base de données | PostgreSQL (`ltree` pour l'arborescence, `pg_trgm` pour la recherche) |
-| Authentification | Supabase Auth, jetons JWT vérifiés par l'API |
-| Déploiement prévu | Docker, Render (API), Vercel (pages), Supabase (base) |
-| Qualité | Tests automatisés avec pytest et `node --test` |
+| Database | PostgreSQL (`ltree` for the equipment tree, `pg_trgm` for search) |
+| Authentication | Supabase Auth, JWT tokens verified by the API |
+| Planned deployment | Docker, Render (API), Vercel (pages), Supabase (database) |
+| Quality | Automated tests with pytest and `node --test` |
 
-## Ma démarche
+## How I worked
 
-- Spécifications écrites avant le code : une fiche par fonctionnalité, avec ses critères de validation.
-- Schéma de données validé table par table.
-- Maquette testée sur un vrai téléphone avant de construire l'application.
-- Développement assisté par IA (Claude Code), sous mes spécifications et mes validations.
+- Specifications written before the code: one sheet per feature, with its acceptance criteria.
+- Database schema approved table by table.
+- Mock-up tested on a real phone before building the application.
+- AI-assisted development (Claude Code), under my specifications and approvals.
 
-## Avancement
+## Progress
 
-| Étape | État |
+| Step | State |
 |---|---|
-| Base de données et jeu de données fictif | Terminé |
-| API et authentification | Développé et testé en local |
-| Interface ingénieur (PC) | Développée, vérification partielle |
-| Application Android | Développée, essai avec l'API hébergée à faire |
-| Mise en ligne | À faire |
-| Photos et tableaux de bord Metabase | À faire |
+| Database and fictitious data set | Done |
+| API and authentication | Developed and tested locally |
+| Engineer interface (PC) | Developed, partially verified |
+| Android application | Developed, test against the hosted API still to do |
+| Going live | To do |
+| Photos and Metabase dashboards | To do |
 
-
-Le code source est dans un dépôt privé ; je peux le présenter en entretien.
+The source code is in a private repository; I can walk you through it in an interview.
