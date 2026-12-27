@@ -6,7 +6,9 @@ Proof of concept for a maintenance application: the technician files an FMECA re
 
 ## Demo
 
-**[▶ Watch the video (66 seconds, no sound)](AMDEC_Terrain_demo.mp4)**
+![Animated demo: a technician reports a fault on the phone, then the engineer approves it on the PC](demo.gif)
+
+*The demo plays automatically (66 seconds, loops).* [Download the MP4 version](AMDEC_Terrain_demo.mp4)
 
 Recorded locally with fictitious data and a simulated sign-in. The application's interface is currently in French; the video and screenshots show an English version.
 
