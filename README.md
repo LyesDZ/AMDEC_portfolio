@@ -4,6 +4,12 @@ Preuve de concept d'une application de maintenance : le technicien saisit une fi
 
 **Statut : PoC en cours de développement** (données entièrement fictives).
 
+## Démonstration
+
+**[▶ Voir la vidéo (66 secondes, sans son)](AMDEC_Terrain_demo.mp4)**
+
+Parcours enregistré en local avec des données fictives ; la connexion est simulée.
+
 ## Aperçu
 
 ### Sur le téléphone du technicien
